@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>SIGNEA QR — Menu digitale</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e6e9ef;--bg:#f4f6fa;--brand:#183b35;--accent:#d9a441;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#102b28,#234c43);color:#fff;padding:22px max(18px,calc((100% - 1120px)/2))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:.08em;font-size:19px}.tag{font-size:12px;color:#dce9e5}
+main{max-width:1120px;margin:22px auto;padding:0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--brand);color:white}
+button.secondary{background:#e8edf0;color:#20312e}button.gold{background:var(--accent);color:#231b0b}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #17203308}
+h1,h2,h3,p{margin-top:0}h1{font-size:27px;margin-bottom:4px}h2{font-size:19px;margin-bottom:12px}small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}input,textarea,select{width:100%;border:1px solid #d8dee8;border-radius:9px;padding:11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:75px;resize:vertical}
+.field{margin-bottom:12px}.wide{grid-column:1/-1}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.item{display:grid;grid-template-columns:1fr 105px 38px;gap:8px;margin:8px 0}.item input{min-width:0}.del{background:#fce8e8;color:#a52a2a;padding:8px}
+.preview{max-width:480px;margin:auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}.hero{padding:24px 20px;text-align:center;background:#173b34;color:white}.hero .logo{width:58px;height:58px;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:22px}.hero h2{font-size:24px;margin:0}.hero p{margin:4px 0 0;color:#d6e5df}.menu-body{padding:16px}.category{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7a6240;font-weight:800;margin:20px 0 8px}.dish{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #edf0f2;padding:11px 0}.dish b{display:block}.dish small{display:block}.price{white-space:nowrap;font-weight:800;color:#173b34}
+#qrbox{display:grid;place-items:center;min-height:150px;background:#fafafa;border:1px dashed #cbd5d1;border-radius:12px;padding:12px}#qrcode img{margin:auto;max-width:100%}
+.notice{background:#fff8e8;border:1px solid #f0dfb6;border-radius:12px;padding:12px;color:#604b1d;font-size:13px}
+.hidden{display:none!important}.footer{text-align:center;color:#7c8795;font-size:12px;padding:20px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.item{grid-template-columns:1fr 90px 38px}header{padding:18px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">SIGNEA DIGITAL</div><div class="tag">Soluzioni digitali per attività commerciali</div></div><div class="tag">SIGNEA QR · Menu digitale</div></div></header>
+<main>
+<div class="tabs">
+<button id="tabEdit">Gestione menu</button><button class="secondary" id="tabPreview">Anteprima cliente</button><button class="secondary" id="tabQr">Codice QR</button>
+</div>
+<section id="editor">
+<div class="panel">
+<h1>Crea il menu del tuo locale</h1><p class="muted">Personalizza i dati, aggiungi prodotti e prezzi, poi salva o condividi la pagina del menu.</p>
+<div class="fields">
+<div class="field"><label for="venue">Nome attività</label><input id="venue" value="Ristorante Demo"></div>
+<div class="field"><label for="subtitle">Tipo di cucina / descrizione</label><input id="subtitle" value="Cucina italiana · Tradizione e qualità"></div>
+<div class="field"><label for="logo">Iniziali o simbolo</label><input id="logo" maxlength="3" value="RD"></div>
+<div class="field"><label for="currency">Valuta</label><select id="currency"><option value="€">Euro (€)</option><option value="lei">Lei</option></select></div>
+<div class="field wide"><label for="address">Indirizzo (facoltativo)</label><input id="address" placeholder="Via, città"></div>
+<div class="field wide"><label for="welcome">Messaggio di benvenuto</label><textarea id="welcome">Benvenuti! Scoprite la nostra selezione.</textarea></div>
+</div></div>
+<div class="panel"><div class="row" style="justify-content:space-between"><h2>Prodotti e prezzi</h2><button class="gold" id="add">+ Aggiungi prodotto</button></div>
+<div id="items"></div>
+<div class="row"><button id="save">Salva sul dispositivo</button><button class="secondary" id="export">Esporta dati</button><label class="btn secondary" for="importFile">Importa dati</label><input class="hidden" id="importFile" type="file" accept="application/json"></div>
+<p class="muted" style="margin:12px 0 0;font-size:12px">Il salvataggio resta in questo browser/dispositivo. Per gestire più locali o aggiornamenti da remoto serve una versione con database e hosting.</p>
+</div>
+<div class="panel"><h2>Come funziona</h2><ol><li>Inserisci nome, prodotti e prezzi.</li><li>Controlla l'anteprima per i clienti.</li><li>Pubblica il menu su un indirizzo web e genera il QR con quel link.</li></ol><div class="notice">Questa versione è un prototipo operativo dimostrativo. Non pubblica automaticamente il menu su Internet e non include ancora account, pagamenti o gestione multi-ristorante.</div></div>
+</section>
+<section id="customer" class="hidden"><div class="panel"><div class="row" style="justify-content:space-between"><h2>Anteprima cliente</h2><button class="secondary" id="backEdit">Modifica menu</button></div><div id="preview" class="preview"></div></div></section>
+<section id="qr" class="hidden"><div class="panel"><h1>Il tuo codice QR</h1><p class="muted">Inserisci il link pubblico del menu dopo averlo pubblicato. Il QR apre direttamente quell'indirizzo.</p><div class="field"><label for="url">Indirizzo web del menu</label><input id="url" type="url" placeholder="https://tuodominio.it/ristorante"></div><div class="row"><button id="makeQr">Genera QR</button><button class="secondary" id="downloadQr">Scarica QR</button></div><div id="qrbox" style="margin-top:16px"><div id="qrcode">Il codice QR apparirà qui.</div></div><p class="muted" style="font-size:12px;margin:12px 0 0">Per generare il QR è necessaria una connessione Internet. Il link deve essere pubblico e accessibile ai clienti.</p></div></section>
+<div class="footer">SIGNEA DIGITAL · Menu digitali per piccole attività commerciali</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let products=[{name:"Tagliere della casa",desc:"Selezione di salumi e formaggi",price:"14.00",cat:"Antipasti"},{name:"Tagliatelle al ragù",desc:"Pasta fresca fatta in casa",price:"13.00",cat:"Primi"},{name:"Tiramisù",desc:"Dolce della casa",price:"6.00",cat:"Dessert"}];
+const fields=["venue","subtitle","logo","currency","address","welcome"];
+function data(){let d={};fields.forEach(k=>d[k]=$(k).value);d.products=products;return d}
+function apply(d){fields.forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});products=Array.isArray(d.products)?d.products:[];renderItems();renderPreview()}
+function renderItems(){ $("items").innerHTML=""; products.forEach((p,i)=>{let wrap=document.createElement("div");wrap.className="item";wrap.innerHTML=`<div><input aria-label="Nome prodotto" placeholder="Nome prodotto" value="${esc(p.name)}"><input aria-label="Descrizione" placeholder="Descrizione facoltativa" value="${esc(p.desc||"")}" style="margin-top:6px"><input aria-label="Categoria" placeholder="Categoria" value="${esc(p.cat||"Menu")}" style="margin-top:6px"></div><input aria-label="Prezzo" type="number" min="0" step=".01" placeholder="Prezzo" value="${esc(p.price)}"><button class="del" aria-label="Elimina">×</button>`;let ins=wrap.querySelectorAll("input");ins[0].oninput=e=>{p.name=e.target.value;renderPreview()};ins[1].oninput=e=>{p.desc=e.target.value;renderPreview()};ins[2].oninput=e=>{p.cat=e.target.value;renderPreview()};ins[3].oninput=e=>{p.price=e.target.value;renderPreview()};wrap.querySelector("button").onclick=()=>{products.splice(i,1);renderItems();renderPreview()};$("items").append(wrap)})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderPreview(){let d=data(),groups={};products.forEach(p=>(groups[p.cat||"Menu"]??=[]).push(p));let html=`<div class="hero"><div class="logo">${esc(d.logo||"QR")}</div><h2>${esc(d.venue)}</h2><p>${esc(d.subtitle)}</p>${d.address?`<p>${esc(d.address)}</p>`:""}</div><div class="menu-body"><p style="text-align:center;color:#667085">${esc(d.welcome)}</p>`;Object.keys(groups).forEach(cat=>{html+=`<div class="category">${esc(cat)}</div>`;groups[cat].forEach(p=>html+=`<div class="dish"><div><b>${esc(p.name)}</b><small>${esc(p.desc||"")}</small></div><div class="price">${esc(p.price)} ${esc(d.currency)}</div></div>`)});$("preview").innerHTML=html+"</div>"}
+function tab(which){["editor","customer","qr"].forEach(x=>$(x).classList.toggle("hidden",x!==which));$("tabEdit").className=which==="editor"?"":"secondary";$("tabPreview").className=which==="customer"?"":"secondary";$("tabQr").className=which==="qr"?"":"secondary";renderPreview()}
+$("tabEdit").onclick=()=>tab("editor");$("tabPreview").onclick=()=>tab("customer");$("tabQr").onclick=()=>tab("qr");$("backEdit").onclick=()=>tab("editor");
+$("add").onclick=()=>{products.push({name:"Nuovo prodotto",desc:"",price:"0.00",cat:"Menu"});renderItems();renderPreview()};
+$("save").onclick=()=>{localStorage.setItem("signeaQrMenu",JSON.stringify(data()));alert("Menu salvato su questo dispositivo.")};
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(data(),null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="signea-menu.json";a.click();URL.revokeObjectURL(a.href)};
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{apply(JSON.parse(await f.text()))}catch{alert("File JSON non valido.")}};
+fields.forEach(k=>$(k).addEventListener("input",renderPreview));
+$("makeQr").onclick=()=>{let u=$("url").value.trim();if(!/^https?:\/\//i.test(u)){alert("Inserisci un indirizzo web valido che inizi con https://");return} $("qrcode").innerHTML="";if(!window.QRCode){let s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";s.onload=()=>new QRCode($("qrcode"),{text:u,width:220,height:220});s.onerror=()=>{$("qrcode").textContent="Impossibile caricare il generatore QR. Controlla la connessione."};document.head.append(s)}else new QRCode($("qrcode"),{text:u,width:220,height:220})};
+$("downloadQr").onclick=()=>{let img=$("qrcode").querySelector("img"),canvas=$("qrcode").querySelector("canvas");let src=img?.src||canvas?.toDataURL();if(!src){alert("Genera prima il codice QR.");return}let a=document.createElement("a");a.href=src;a.download="signea-qr.png";a.click()};
+try{let saved=localStorage.getItem("signeaQrMenu");if(saved)apply(JSON.parse(saved));else{renderItems();renderPreview()}}catch{renderItems();renderPreview()}
+</script>
+</body></html>
